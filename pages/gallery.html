@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой сайт - Галерея</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/footer.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">Мой Сайт</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="about.html" class="active">О нас</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="gallery">
+        <img class="galleryImage" src="../images/1121.jpeg">
+        <button>Поменять</button>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 Мой Сайт. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        let images = ["1121.jpeg", "8983.jpeg", "904508.jpeg", "Без имени.jpeg"];
+        const gallery = document.querySelector('.gallery');
+        const galImg = document.querySelector(".galleryImage");
+        if (gallery) {
+            gallery.addEventListener('click', function(e) {
+                galImg.setAttribute("src", "../images/" + images[Math.floor(Math.random() * 4)]);
+            });
+        }
+    </script>
+</body>
+</html>
